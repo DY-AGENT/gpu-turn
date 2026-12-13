@@ -13,7 +13,7 @@ gpu-turn run --vram 2000 --name sd --priority 5 -- python make_images.py
 Each command waits until it is first in line **and** the GPU has `--vram` MiB free (plus a safety margin), then runs. Small jobs that fit side by side run together; big ones wait.
 
 - **No daemon, no server, no dependencies.** Queue state is a folder of small JSON files; any process that points at the same folder takes part.
-- Works on Windows, Linux and macOS, Python 3.9+.
+- Works on Windows, Linux and macOS, Python 3.10+.
 - Reads free memory from `nvidia-smi`. Without it, jobs simply run one at a time.
 - Crashed or killed jobs are noticed (their process is gone) and removed from the queue automatically.
 - Exit code of your command is passed through, so it drops into scripts and CI.
