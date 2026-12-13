@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-turn"
+dynamic = ["version"]
+description = "Take turns on a shared GPU: queue jobs until enough VRAM is free, then run them. No daemon, no dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["gpu", "vram", "queue", "cuda", "scheduler", "llm", "nvidia"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/DY-AGENT/gpu-turn"
+
+[project.scripts]
+gpu-turn = "gpu_turn.cli:main"
+
+[tool.setuptools]
+packages = ["gpu_turn"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gpu_turn.__version__" }
