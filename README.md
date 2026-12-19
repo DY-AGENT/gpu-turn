@@ -1,5 +1,9 @@
 # gpu-turn
 
+[![tests](https://github.com/DY-AGENT/gpu-turn/actions/workflows/test.yml/badge.svg)](https://github.com/DY-AGENT/gpu-turn/actions/workflows/test.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Run several GPU jobs on one machine without "CUDA out of memory": each job waits its turn until enough VRAM is free.**
 
 You have one GPU and many things that want it: a local LLM server, a fine-tuning run, an image generator, a nightly benchmark, a few coding agents that each launch their own models. Started at the same time, they crash each other. `gpu-turn` puts a polite queue in front of them:
