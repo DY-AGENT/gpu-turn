@@ -55,6 +55,14 @@ class QueueTests(unittest.TestCase):
         self.assertTrue(q.try_start(first)[0])
         self.assertTrue(q.try_start(second)[0])
 
+    def test_fifo_order_when_the_clock_stands_still_or_goes_back(self):
+        q = self.q()
+        first = q.enqueue("first", 1)
+        first.queued_at += 100  # as if the clock was set back after this job arrived
+        q._write(first)
+        later = [q.enqueue(str(i), 1) for i in range(20)]
+        self.assertEqual([j.id for j in q.jobs()], [j.id for j in [first] + later])
+
     def test_priority_jumps_queue(self):
         q = self.q()
         normal = q.enqueue("normal", 1000)
@@ -126,7 +134,8 @@ class CliTests(unittest.TestCase):
         b = self._spawn("b", 3000, 0.2, log)
         self.assertEqual(a.wait(30), 0)
         self.assertEqual(b.wait(30), 0)
-        events = [line.split() for line in open(log)]
+        with open(log) as fh:
+            events = [line.split() for line in fh]
         order = [f"{kind} {name}" for kind, name, _ in events]
         self.assertEqual(order, ["start a", "end a", "start b", "end b"])
 
@@ -137,7 +146,8 @@ class CliTests(unittest.TestCase):
         b = self._spawn("b", 1500, 0.2, log)
         self.assertEqual(a.wait(30), 0)
         self.assertEqual(b.wait(30), 0)
-        order = [" ".join(line.split()[:2]) for line in open(log)]
+        with open(log) as fh:
+            order = [" ".join(line.split()[:2]) for line in fh]
         self.assertEqual(order, ["start a", "start b", "end b", "end a"])
 
     def test_exit_code_is_passed_through_and_queue_emptied(self):

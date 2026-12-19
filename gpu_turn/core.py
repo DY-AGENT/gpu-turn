@@ -212,6 +212,10 @@ class Queue:
         job = Job(id=f"{time.time_ns():020d}-{uuid.uuid4().hex[:6]}", name=name, pid=pid or os.getpid(),
                   vram_mib=float(vram_mib), priority=priority, gpu=gpu, command=command)
         with self._lock():
+            # Windows clocks can tick only every ~15 ms, so two jobs may get the same time.
+            # Keep arrival times strictly increasing so the queue stays first come, first served.
+            latest = max((j.queued_at for j in self._iter()), default=0.0)
+            job.queued_at = max(time.time(), latest + 1e-5)
             self._write(job)
         return job
 
